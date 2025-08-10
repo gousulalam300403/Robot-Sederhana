@@ -1,0 +1,280 @@
+import java.awt.Color;
+import java.awt.GradientPaint;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
+import java.awt.Polygon;
+import javax.swing.JFrame;
+
+/*
+ * To change this template, choose Tools | Templates
+ * and open the template in the editor.
+ */
+
+/**
+ * Robot animation class.
+ * Author: Gousul Alam
+ */
+public class Robot_GousulAlam extends JFrame {
+    private volatile boolean stopAnimasi = false;
+    int trans = 0;
+    int xdefault = 180;
+    private volatile String warnaRobot = "WARNA DEFAULT";
+    private volatile Color warnaAbu = Color.gray;
+    private volatile Color gradient1 = Color.gray;
+    private volatile Color gradient2 = Color.gray;
+    int a = 150, b = 185, c = 225, d = 238, e = 251, i = 1, x, y, z = 0;
+
+    @Override
+    public void paint(Graphics g) {
+        super.paint(g);
+        Graphics2D g2d = (Graphics2D) g;
+        g.translate(trans, 0);
+        g.setColor(Color.RED);
+        g.drawString(warnaRobot, xdefault, 60);
+        g.setColor(warnaAbu);
+        GradientPaint gradien = new GradientPaint(0, 10, gradient1, 25, 25, gradient2, true);
+        g2d.setPaint(gradien);
+
+        // BADAN
+        g.fillRect(190, 150, 80, 140);
+
+        // TANGAN KIRI
+        int[] x4 = {190, 150, 190};
+        int[] y4 = {a, b, b};
+        Polygon tangankiri = new Polygon(x4, y4, 3);
+        g.fillPolygon(tangankiri);
+        int[] x5 = {154, 150, 187, 182};
+        int[] y5 = {b, c, c, b};
+        Polygon lengankiri = new Polygon(x5, y5, 4);
+        g.fillPolygon(lengankiri);
+        int[] x6 = {154, 146, 154, 162};
+        int[] y6 = {c, d, e, d};
+        Polygon lengankirijari1 = new Polygon(x6, y6, 4);
+        int[] x7 = {179, 171, 179, 187};
+        int[] y7 = {c, d, e, d};
+        Polygon lengankirijari2 = new Polygon(x7, y7, 4);
+
+        // TANGAN KANAN
+        int[] x8 = {270, 310, 270};
+        Polygon tangankanan = new Polygon(x8, y4, 3);
+        g.fillPolygon(tangankanan);
+        int[] x9 = {276, 272, 309, 304};
+        Polygon lengankanan = new Polygon(x9, y5, 4);
+        g.fillPolygon(lengankanan);
+        int[] x10 = {282, 274, 282, 290};
+        Polygon lengankananjari1 = new Polygon(x10, y6, 4);
+        int[] x11 = {305, 297, 305, 313};
+        Polygon lengankananjari2 = new Polygon(x11, y7, 4);
+
+        g.setColor(Color.black);
+        g.drawPolygon(tangankiri);
+        g.drawPolygon(lengankiri);
+        g.fillPolygon(lengankirijari1);
+        g.fillPolygon(lengankirijari2);
+        g.drawPolygon(tangankanan);
+        g.drawPolygon(lengankanan);
+        g.fillPolygon(lengankananjari1);
+        g.fillPolygon(lengankananjari2);
+        g.drawRect(190, 150, 80, 140);
+
+        // KEPALA
+        g.setColor(Color.magenta);
+        g.fillRect(205, 100, 50, 50);
+
+        // TANDUK
+        g.setColor(Color.black);
+        int[] x = {189, 197, 205, 255, 263, 271};
+        int[] y = {150, 80, 150, 150, 80, 150};
+        Polygon tanduk = new Polygon(x, y, 6);
+        g.fillPolygon(tanduk);
+
+        // MATA
+        g.setColor(Color.black);
+        g.fillOval(214, 110, 13, 13);
+        g.fillOval(235, 110, 13, 13);
+
+        // LAMPU DADA
+        g.drawOval(234, 155, 11, 11);
+        g.drawOval(246, 155, 11, 11);
+        g.drawOval(258, 155, 11, 11);
+        g.setColor(Color.green);
+        g.fillOval(234, 155, 11, 11);
+        g.setColor(Color.yellow);
+        g.fillOval(246, 155, 11, 11);
+        g.setColor(Color.red);
+        g.fillOval(258, 155, 11, 11);
+
+        // DADA
+        g.setColor(Color.white);
+        int[] x3 = {230, 245, 238, 223, 215};
+        int[] y3 = {190, 200, 217, 217, 201};
+        Polygon dada = new Polygon(x3, y3, 5);
+        g.fillPolygon(dada);
+
+        // RODA
+        g.setColor(Color.black);
+        g.fillArc(205, 260, 50, 60, 0, -180);
+        g.setColor(Color.gray);
+        g.fillArc(216, 274, 28, 34, 0, -180);
+    }
+
+    class AnimasiRunnable implements Runnable {
+        private Thread runner;
+
+        public AnimasiRunnable() {
+            runner = new Thread(this);
+            runner.start();
+        }
+
+        @Override
+        public void run() {
+            while (!stopAnimasi) {
+                repaint();
+                if (a > 254)
+                    i = -1;
+                else if (a < 150)
+                    i = 1;
+                a += i;
+                b += i;
+                c += i;
+                d += i;
+                e += i;
+
+                try {
+                    Thread.sleep(30);
+                } catch (Exception e) {
+                }
+            }
+        }
+    }
+
+    public void requestStop() {
+        stopAnimasi = true;
+    }
+
+    public void gantiwarnabiru(Graphics g) {
+        trans = 0;
+        xdefault = 195;
+        warnaRobot = "WARNA ORANGE";
+        warnaAbu = Color.orange;
+        gradient1 = Color.orange;
+        gradient2 = Color.orange;
+        paint(getGraphics());
+    }
+
+    public void gantiwarnagradien(Graphics g) {
+        trans = 0;
+        xdefault = 180;
+        warnaRobot = "WARNA CAMPURAN";
+        gradient1 = Color.green;
+        gradient2 = Color.orange;
+        paint(getGraphics());
+    }
+
+    public void translasi(Graphics g) {
+        super.paint(g);
+        Graphics2D g2d = (Graphics2D) g;
+        paint(getGraphics());
+        trans = 170;
+        g.translate(trans, 0);
+        g.setColor(Color.RED);
+        g.drawString("DUPLICATION", xdefault, 60);
+        g.setColor(warnaAbu);
+        GradientPaint gradien = new GradientPaint(0, 10, gradient1, 25, 25, gradient2, true);
+        g2d.setPaint(gradien);
+
+        // BADAN
+        g.fillRect(190, 150, 80, 140);
+
+        // TANGAN KIRI
+        int[] x4 = {190, 150, 190};
+        int[] y4 = {a, b, b};
+        Polygon tangankiri = new Polygon(x4, y4, 3);
+        g.fillPolygon(tangankiri);
+        int[] x5 = {154, 150, 187, 182};
+        int[] y5 = {b, c, c, b};
+        Polygon lengankiri = new Polygon(x5, y5, 4);
+        g.fillPolygon(lengankiri);
+        int[] x6 = {154, 146, 154, 162};
+        int[] y6 = {c, d, e, d};
+        Polygon lengankirijari1 = new Polygon(x6, y6, 4);
+        int[] x7 = {179, 171, 179, 187};
+        int[] y7 = {c, d, e, d};
+        Polygon lengankirijari2 = new Polygon(x7, y7, 4);
+
+        // TANGAN KANAN
+        int[] x8 = {270, 310, 270};
+        Polygon tangankanan = new Polygon(x8, y4, 3);
+        g.fillPolygon(tangankanan);
+        int[] x9 = {276, 272, 309, 304};
+        Polygon lengankanan = new Polygon(x9, y5, 4);
+        g.fillPolygon(lengankanan);
+        int[] x10 = {282, 274, 282, 290};
+        Polygon lengankananjari1 = new Polygon(x10, y6, 4);
+        int[] x11 = {305, 297, 305, 313};
+        Polygon lengankananjari2 = new Polygon(x11, y7, 4);
+
+        g.setColor(Color.black);
+        g.drawPolygon(tangankiri);
+        g.drawPolygon(lengankiri);
+        g.fillPolygon(lengankirijari1);
+        g.fillPolygon(lengankirijari2);
+        g.drawPolygon(tangankanan);
+        g.drawPolygon(lengankanan);
+        g.fillPolygon(lengankananjari1);
+        g.fillPolygon(lengankananjari2);
+        g.drawRect(190, 150, 80, 140);
+
+        // KEPALA
+        g.setColor(Color.magenta);
+        g.fillRect(205, 100, 50, 50);
+
+        // TANDUK
+        g.setColor(Color.black);
+        int[] x = {189, 197, 205, 255, 263, 271};
+        int[] y = {150, 80, 150, 150, 80, 150};
+        Polygon tanduk = new Polygon(x, y, 6);
+        g.fillPolygon(tanduk);
+
+        // MATA
+        g.setColor(Color.black);
+        g.fillOval(214, 110, 13, 13);
+        g.fillOval(235, 110, 13, 13);
+
+        // LAMPU DADA
+        g.drawOval(234, 155, 11, 11);
+        g.drawOval(246, 155, 11, 11);
+        g.drawOval(258, 155, 11, 11);
+        g.setColor(Color.green);
+        g.fillOval(234, 155, 11, 11);
+        g.setColor(Color.yellow);
+        g.fillOval(246, 155, 11, 11);
+        g.setColor(Color.red);
+        g.fillOval(258, 155, 11, 11);
+
+        // DADA
+        g.setColor(Color.white);
+        int[] x3 = {230, 245, 238, 223, 215};
+        int[] y3 = {190, 200, 217, 217, 201};
+        Polygon dada = new Polygon(x3, y3, 5);
+        g.fillPolygon(dada);
+
+        // RODA
+        g.setColor(Color.black);
+        g.fillArc(205, 260, 50, 60, 0, -180);
+        g.setColor(Color.gray);
+        g.fillArc(216, 274, 28, 34, 0, -180);
+    }
+
+    public Robot_GousulAlam() {
+        setSize(600, 600);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLocationRelativeTo(null);
+        setVisible(true);
+        new AnimasiRunnable();
+    }
+
+    public static void main(String[] args) {
+        new Robot_GousulAlam();
+    }
+}
